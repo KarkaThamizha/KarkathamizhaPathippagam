@@ -5,6 +5,7 @@ import { Button, Container, Input } from '@/components/ui'
 import { content } from '@/config/content'
 import { footerNav } from '@/config/navigation'
 import { site } from '@/config/site'
+import { openCookieSettings } from '@/utils/cookieConsent'
 import { SocialLinks } from './SocialLinks'
 
 const headingClasses = 'mb-4 font-heading text-lg font-semibold text-inverse-foreground'
@@ -101,6 +102,9 @@ export const Footer = () => {
           <p>
             © {new Date().getFullYear()} {site.name}. {content.footer.rights}
           </p>
+          <button type="button" onClick={openCookieSettings} className="min-h-10 underline hover:text-inverse-foreground">
+            {content.footer.cookieSettings}
+          </button>
           <SocialLinks links={site.socialLinks} size="sm" />
         </Container>
       </div>

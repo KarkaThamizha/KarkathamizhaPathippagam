@@ -1,4 +1,4 @@
-import { storage, storageKeys } from '@/utils/storage'
+import { getVisitor, setVisitor } from '@/utils/cookieConsent'
 import { currentToken } from './centralLogin'
 
 const apiUrl = (import.meta.env.VITE_API_URL ?? '').trim()
@@ -18,7 +18,7 @@ export const recordSearch = async (keyword: string, resultCount: number): Promis
   if (!apiUrl) return
   try {
     const token = await currentToken()
-    const visitor = storage.get(storageKeys.searchVisitor)
+    const visitor = getVisitor()
     const response = await fetch(`${apiUrl}SearchLog/Record`, {
       method: 'POST',
       headers: {
@@ -29,7 +29,7 @@ export const recordSearch = async (keyword: string, resultCount: number): Promis
       body: JSON.stringify({ keyword, type: 'Books', resultCount }),
     })
     const key = response.headers.get(VISITOR_HEADER)
-    if (key) storage.set(storageKeys.searchVisitor, key)
+    if (key) setVisitor(key)
   } catch {
     // Not reachable: this search is missing in the history.
   }
