@@ -1,0 +1,135 @@
+/*
+ * Karka Thamizha Pathippagam theme tokens.
+ *
+ * TODO(content): DUMMY THEME based on the old HTML template (HTML/css/style.css): its green
+ * #98b827 / #809f14 / #3f5101, charcoal #242424 top bar, #fafafa page, #e5e5e5 borders,
+ * #ffc721 rating stars and Calibri text. Replace with the real brand theme when it is decided.
+ *
+ * To re-theme the app, change ONLY the --kp-* values below (light in :root, dark in .dark).
+ * Components never use raw colours; they use the Tailwind utilities mapped in @theme inline
+ * (bg-primary, text-link, text-muted-foreground, rounded-card, shadow-card, font-heading, ...).
+ *
+ * Accessibility notes (keep when re-theming):
+ * - `primary` is a fill colour; `primary-foreground` must have 4.5:1 contrast on it. The template's
+ *   white-on-green fails that, so the dummy theme uses dark text on green.
+ * - `link` is for text on background/surface and must have 4.5:1 contrast there. It is a darker
+ *   shade of the template green because #98b827 is too light for text.
+ */
+
+:root {
+  /* Surfaces */
+  --kp-background: #fafafa;
+  --kp-foreground: #333333;
+  --kp-surface: #ffffff;
+  --kp-surface-muted: #f2f2f2;
+  --kp-muted-foreground: #666666;
+  --kp-border: #e5e5e5;
+  --kp-input: #cccccc;
+
+  /* Brand */
+  --kp-primary: #98b827;
+  --kp-primary-foreground: #1c2400;
+  --kp-secondary: #eef4dc;
+  --kp-secondary-foreground: #3f5101;
+  --kp-accent: #ffc721;
+  --kp-accent-foreground: #2c2c2c;
+  --kp-link: #5a730b;
+
+  /* Chrome (header top bar, footer) */
+  --kp-inverse: #242424;
+  --kp-inverse-foreground: #ffffff;
+  --kp-inverse-muted: #b5b5b5;
+
+  /* Status */
+  --kp-danger: #c0392b;
+  --kp-danger-foreground: #ffffff;
+  --kp-success: #4a7d1e;
+  --kp-success-foreground: #ffffff;
+  --kp-rating: #ffc721;
+  --kp-ring: #809f14;
+  --kp-overlay: rgb(0 0 0 / 0.55);
+
+  /* Shape and depth (the template uses small Bootstrap-style radii) */
+  --kp-radius-control: 0.25rem;
+  --kp-radius-card: 0.375rem;
+  --kp-shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 4px rgb(0 0 0 / 0.05);
+  --kp-shadow-elevated: 0 6px 24px rgb(0 0 0 / 0.14);
+
+  /* Typography: the template uses Calibri; Carlito is its metric-compatible open alternative. */
+  --kp-font-sans: Calibri, Carlito, 'Segoe UI', 'Noto Sans Tamil', Arial, Helvetica, sans-serif;
+  --kp-font-heading: Calibri, Carlito, 'Segoe UI', 'Noto Sans Tamil', Arial, Helvetica, sans-serif;
+}
+
+/* The template has no dark mode; these values are derived from the same palette. */
+.dark {
+  --kp-background: #161616;
+  --kp-foreground: #e8e8e8;
+  --kp-surface: #1f1f1f;
+  --kp-surface-muted: #2a2a2a;
+  --kp-muted-foreground: #a3a3a3;
+  --kp-border: #333333;
+  --kp-input: #4a4a4a;
+
+  --kp-primary: #98b827;
+  --kp-primary-foreground: #1c2400;
+  --kp-secondary: #2c3510;
+  --kp-secondary-foreground: #d6e8a0;
+  --kp-accent: #ffc721;
+  --kp-accent-foreground: #2c2c2c;
+  --kp-link: #b3d145;
+
+  --kp-inverse: #0f0f0f;
+  --kp-inverse-foreground: #e8e8e8;
+  --kp-inverse-muted: #9a9a9a;
+
+  --kp-danger: #ef6b5b;
+  --kp-danger-foreground: #1a0503;
+  --kp-success: #8cc152;
+  --kp-success-foreground: #0f1a04;
+  --kp-rating: #ffc721;
+  --kp-ring: #b3d145;
+  --kp-overlay: rgb(0 0 0 / 0.7);
+
+  --kp-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 4px rgb(0 0 0 / 0.3);
+  --kp-shadow-elevated: 0 6px 24px rgb(0 0 0 / 0.55);
+}
+
+@theme inline {
+  --color-background: var(--kp-background);
+  --color-foreground: var(--kp-foreground);
+  --color-surface: var(--kp-surface);
+  --color-surface-muted: var(--kp-surface-muted);
+  --color-muted-foreground: var(--kp-muted-foreground);
+  --color-border: var(--kp-border);
+  --color-input: var(--kp-input);
+
+  --color-primary: var(--kp-primary);
+  --color-primary-foreground: var(--kp-primary-foreground);
+  --color-secondary: var(--kp-secondary);
+  --color-secondary-foreground: var(--kp-secondary-foreground);
+  --color-accent: var(--kp-accent);
+  --color-accent-foreground: var(--kp-accent-foreground);
+  --color-link: var(--kp-link);
+
+  --color-inverse: var(--kp-inverse);
+  --color-inverse-foreground: var(--kp-inverse-foreground);
+  --color-inverse-muted: var(--kp-inverse-muted);
+
+  --color-danger: var(--kp-danger);
+  --color-danger-foreground: var(--kp-danger-foreground);
+  --color-success: var(--kp-success);
+  --color-success-foreground: var(--kp-success-foreground);
+  --color-rating: var(--kp-rating);
+  --color-ring: var(--kp-ring);
+  --color-overlay: var(--kp-overlay);
+
+  --radius-control: var(--kp-radius-control);
+  --radius-card: var(--kp-radius-card);
+  --radius-pill: 9999px;
+
+  --shadow-card: var(--kp-shadow-card);
+  --shadow-elevated: var(--kp-shadow-elevated);
+
+  --font-sans: var(--kp-font-sans);
+  --font-heading: var(--kp-font-heading);
+}
