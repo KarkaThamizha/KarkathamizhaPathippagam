@@ -51,6 +51,25 @@ export const storage = {
   },
 }
 
+/** Kept only for this browser tab, until it is closed. Never throws. */
+export const tabStorage = {
+  get: (key: string): string | null => {
+    try {
+      return window.sessionStorage.getItem(key)
+    } catch {
+      return null
+    }
+  },
+
+  set: (key: string, value: string): void => {
+    try {
+      window.sessionStorage.setItem(key, value)
+    } catch {
+      // Ignore: storage is a convenience, never a requirement.
+    }
+  },
+}
+
 /** Storage keys used across the app. Keep them here so they never collide. */
 export const storageKeys = {
   theme: 'kp-theme',
@@ -62,4 +81,5 @@ export const storageKeys = {
   idToken: 'kp-id-token',
   loginRequest: 'kp-login-request',
   searchVisitor: 'kp-search-visitor',
+  cookieConsent: 'kp-cookie-consent',
 } as const
